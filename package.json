@@ -6,8 +6,14 @@
   "main": "./dist/qcui-vue.umd.js",
   "module": "./dist/qcui-vue.es.js",
   "types": "./dist/main.d.ts",
+  "bin": {
+    "qcui-vue": "./bin/qcui-vue.mjs"
+  },
   "files": [
-    "dist/*"
+    "dist/*",
+    "skills/*",
+    "bin/*",
+    "llms.txt"
   ],
   "exports": {
     ".": {

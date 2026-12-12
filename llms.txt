@@ -1,0 +1,25 @@
+# qcui-vue
+
+> Quick & Compact UI component library for Vue 3 (44 QC* components, TypeScript, CSS custom property tokens, dark mode, 8-locale i18n).
+
+## AI Agent Skill
+
+- [Agent Skill Entry (SKILL.md)](./skills/qcui-vue/SKILL.md): Concise setup, 44-component decision table, gotchas, and verification steps.
+- [Basic & Layout Reference](./skills/qcui-vue/references/basic-layout.md)
+- [Forms & Validation Reference](./skills/qcui-vue/references/forms-validation.md)
+- [Data Display Reference](./skills/qcui-vue/references/data-display.md)
+- [Navigation Reference](./skills/qcui-vue/references/navigation.md)
+- [Feedback & Overlays Reference](./skills/qcui-vue/references/feedback-overlays.md)
+- [Theming & i18n Reference](./skills/qcui-vue/references/theming-i18n.md)
+
+## Golden Examples
+
+- [CRUD Table Page](./skills/qcui-vue/examples/crud-page.vue)
+- [Admin Sidebar Layout](./skills/qcui-vue/examples/admin-layout.vue)
+- [Validated Form](./skills/qcui-vue/examples/validated-form.vue)
+
+## Documentation
+
+- [README](./README.md)
+- [i18n Guide](./docs/i18n.md)
+- [Docs Index](./docs/README.md)

@@ -93,6 +93,32 @@ Or toggle the `data-qc-theme="dark"` attribute on `<html>` (or `.qc-dark` on a c
 - **Feedback & Overlays**: `QCAlert`, `QCSpinner`, `QCModal`, `QCDrawer`, `QCTooltip`, `QCPopover`, `QCToastContainer`, `toast` / `useToast`
 - **Configuration**: `QCConfigProvider`
 
+## AI Skill Support
+
+`qcui-vue` ships an Agent Skill (`skills/qcui-vue/SKILL.md` + on-demand `references/` + golden Vue 3 `examples/`) and `llms.txt` so AI coding assistants (Antigravity, Claude Code, Cursor, Codex, etc.) can scaffold accurate `qcui-vue` UIs immediately.
+
+### Option 1: Install into your project via CLI
+
+```bash
+npx qcui-vue init-skill           # installs to .agents/skills/qcui-vue
+npx qcui-vue init-skill --claude  # installs to .claude/skills/qcui-vue
+npx qcui-vue init-skill --cursor  # installs to .cursor/skills/qcui-vue
+```
+
+### Option 2: Zero-copy reference from `node_modules`
+
+In `.agents/skills.json`:
+
+```json
+{
+  "entries": [
+    { "path": "node_modules/qcui-vue/skills" }
+  ]
+}
+```
+
+Or read [`llms.txt`](./llms.txt) / [`skills/qcui-vue/SKILL.md`](./skills/qcui-vue/SKILL.md) directly.
+
 ## Scripts
 
 ```bash
