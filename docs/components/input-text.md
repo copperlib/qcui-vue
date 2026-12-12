@@ -1,7 +1,9 @@
-# input-text
+# QCInput
 
-`InputText` is a cool component. Here's how to use it...
+`QCInput` is the text input component for `qcui-vue` (formerly `InputText`). See [Forms & Inputs](./forms.md) for the complete API reference.
 
+```vue
 <template>
-  <input-text />
+  <QCInput v-model="text" placeholder="Enter text" clearable />
 </template>
+```

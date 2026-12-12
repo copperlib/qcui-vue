@@ -1,7 +1,17 @@
-# Quick Compat UI Library
+# Quick & Compact UI Library (`qcui-vue`)
 
-Qucik & Compat UI library for Vue3.
+Quick & Compact UI library for Vue 3 with full TypeScript types and CSS token theming.
 
 ## Installation
 
-$ npm install @qcui/core
+```bash
+npm install qcui-vue
+```
+
+## Documentation Index
+
+- [Basic & Layout](./components/basic.md)
+- [Forms & Inputs](./components/forms.md)
+- [Data Display](./components/data-display.md)
+- [Navigation](./components/navigation.md)
+- [Feedback & Overlays](./components/feedback.md)

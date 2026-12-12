@@ -1,0 +1,149 @@
+:root {
+  /* Brand & semantic palette */
+  --qc-primary: #2563eb;
+  --qc-primary-hover: #1d4ed8;
+  --qc-primary-active: #1e40af;
+  --qc-primary-soft: #eff6ff;
+  --qc-primary-border: #bfdbfe;
+
+  --qc-success: #16a34a;
+  --qc-success-hover: #15803d;
+  --qc-success-soft: #f0fdf4;
+  --qc-success-border: #bbf7d0;
+
+  --qc-warning: #d97706;
+  --qc-warning-hover: #b45309;
+  --qc-warning-soft: #fffbeb;
+  --qc-warning-border: #fde68a;
+
+  --qc-danger: #dc2626;
+  --qc-danger-hover: #b91c1c;
+  --qc-danger-soft: #fef2f2;
+  --qc-danger-border: #fecaca;
+
+  --qc-info: #0284c7;
+  --qc-info-hover: #0369a1;
+  --qc-info-soft: #f0f9ff;
+  --qc-info-border: #bae6fd;
+
+  /* Neutrals */
+  --qc-gray-50: #f8fafc;
+  --qc-gray-100: #f1f5f9;
+  --qc-gray-200: #e2e8f0;
+  --qc-gray-300: #cbd5e1;
+  --qc-gray-400: #94a3b8;
+  --qc-gray-500: #64748b;
+  --qc-gray-600: #475569;
+  --qc-gray-700: #334155;
+  --qc-gray-800: #1e293b;
+  --qc-gray-900: #0f172a;
+  --qc-gray-950: #020617;
+
+  /* Surface & text tokens */
+  --qc-bg: #ffffff;
+  --qc-bg-subtle: #f8fafc;
+  --qc-bg-muted: #f1f5f9;
+  --qc-bg-elevated: #ffffff;
+  --qc-border: #e2e8f0;
+  --qc-border-strong: #cbd5e1;
+  --qc-text: #0f172a;
+  --qc-text-secondary: #475569;
+  --qc-text-muted: #64748b;
+  --qc-text-inverse: #ffffff;
+  --qc-overlay: rgba(15, 23, 42, 0.45);
+
+  /* Compact sizing */
+  --qc-height-sm: 28px;
+  --qc-height-md: 34px;
+  --qc-height-lg: 40px;
+
+  /* Typography */
+  --qc-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --qc-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  --qc-text-xs: 12px;
+  --qc-text-sm: 13px;
+  --qc-text-md: 14px;
+  --qc-text-lg: 16px;
+
+  /* Spacing */
+  --qc-space-1: 4px;
+  --qc-space-2: 8px;
+  --qc-space-3: 12px;
+  --qc-space-4: 16px;
+  --qc-space-5: 20px;
+  --qc-space-6: 24px;
+  --qc-space-8: 32px;
+
+  /* Radii */
+  --qc-radius-sm: 4px;
+  --qc-radius-md: 6px;
+  --qc-radius-lg: 10px;
+  --qc-radius-full: 9999px;
+
+  /* Shadows */
+  --qc-shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+  --qc-shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+  --qc-shadow-lg: 0 12px 28px -4px rgba(15, 23, 42, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+
+  /* Z-index */
+  --qc-z-dropdown: 1000;
+  --qc-z-modal: 1100;
+  --qc-z-drawer: 1100;
+  --qc-z-toast: 1200;
+  --qc-z-tooltip: 1300;
+
+  /* Focus ring & transitions */
+  --qc-focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.22);
+  --qc-focus-ring-danger: 0 0 0 3px rgba(220, 38, 38, 0.2);
+  --qc-focus-ring-success: 0 0 0 3px rgba(22, 163, 74, 0.2);
+  --qc-focus-ring-warning: 0 0 0 3px rgba(217, 119, 6, 0.2);
+  --qc-transition-fast: 120ms cubic-bezier(0.2, 0, 0, 1);
+  --qc-transition-base: 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root[data-qc-theme='dark'],
+.qc-dark {
+  --qc-primary: #3b82f6;
+  --qc-primary-hover: #60a5fa;
+  --qc-primary-active: #2563eb;
+  --qc-primary-soft: rgba(59, 130, 246, 0.16);
+  --qc-primary-border: rgba(59, 130, 246, 0.35);
+
+  --qc-success: #22c55e;
+  --qc-success-hover: #4ade80;
+  --qc-success-soft: rgba(34, 197, 94, 0.16);
+  --qc-success-border: rgba(34, 197, 94, 0.35);
+
+  --qc-warning: #f59e0b;
+  --qc-warning-hover: #fbbf24;
+  --qc-warning-soft: rgba(245, 158, 11, 0.16);
+  --qc-warning-border: rgba(245, 158, 11, 0.35);
+
+  --qc-danger: #ef4444;
+  --qc-danger-hover: #f87171;
+  --qc-danger-soft: rgba(239, 68, 68, 0.16);
+  --qc-danger-border: rgba(239, 68, 68, 0.35);
+
+  --qc-info: #38bdf8;
+  --qc-info-hover: #7dd3fc;
+  --qc-info-soft: rgba(56, 189, 248, 0.16);
+  --qc-info-border: rgba(56, 189, 248, 0.35);
+
+  --qc-bg: #0f172a;
+  --qc-bg-subtle: #1e293b;
+  --qc-bg-muted: #334155;
+  --qc-bg-elevated: #1e293b;
+  --qc-border: #334155;
+  --qc-border-strong: #475569;
+  --qc-text: #f1f5f9;
+  --qc-text-secondary: #cbd5e1;
+  --qc-text-muted: #94a3b8;
+  --qc-text-inverse: #0f172a;
+  --qc-overlay: rgba(2, 6, 23, 0.68);
+
+  --qc-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --qc-shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.45);
+  --qc-shadow-lg: 0 12px 28px -4px rgba(0, 0, 0, 0.55);
+  --qc-focus-ring: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}

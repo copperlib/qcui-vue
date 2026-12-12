@@ -1,31 +1,27 @@
-
 {
   "compilerOptions": {
     "baseUrl": ".",
     "module": "ESNext",
-    "target": "es2016",
-    "lib": ["DOM", "ESNext"],
+    "target": "ES2020",
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
     "strict": true,
     "esModuleInterop": true,
-    "incremental": true,
     "skipLibCheck": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "noUnusedLocals": true,
+    "noUnusedParameters": true,
     "strictNullChecks": true,
     "forceConsistentCasingInFileNames": true,
+    "jsx": "preserve",
     "declaration": true,
-    "emitDeclarationOnly": true,
-    "declarationDir": "./types",
     "outDir": "./dist",
     "rootDir": "./src",
     "paths": {
       "~/*": ["src/*"]
     },
-    "types": [
-      "vite/client",
-    ],
+    "types": ["vite/client"]
   },
-  "include": ["src/**/*.ts", "src/**/*.vue","src/*.ts"],
-  "exclude": ["node_modules", "dist", "**/*.js"]
+  "include": ["src/**/*.ts", "src/**/*.vue", "env.d.ts"],
+  "exclude": ["node_modules", "dist", "dist-demo", "**/*.js"]
 }
