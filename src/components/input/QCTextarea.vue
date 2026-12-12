@@ -2,6 +2,7 @@
 import { computed, inject, nextTick, onMounted, ref, watch } from 'vue'
 import type { QCValidationStatus } from '../../utils/types'
 import { FORM_ITEM_KEY } from '../form/context'
+import { useLocale } from '../../locale'
 import QCIcon from '../icon/QCIcon.vue'
 
 defineOptions({ name: 'QCTextarea' })
@@ -44,6 +45,7 @@ const emit = defineEmits<{
 }>()
 
 const formItem = inject(FORM_ITEM_KEY, null)
+const { t } = useLocale()
 
 const textareaRef = ref<HTMLTextAreaElement | null>(null)
 const isFocused = ref(false)
@@ -174,7 +176,7 @@ defineExpose({
       v-if="showClearButton"
       type="button"
       class="qc-textarea__clear"
-      aria-label="Clear textarea"
+      :aria-label="t('textarea.clear')"
       @mousedown.prevent
       @click="handleClear"
     >

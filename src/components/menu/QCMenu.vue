@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useClickOutside } from '../../composables/useClickOutside'
+import { useLocale } from '../../locale'
 import QCMenuNode from './QCMenuNode.vue'
 import type { QCMenuItem, QCMenuKey } from './types'
 
@@ -33,6 +34,7 @@ const emit = defineEmits<{
   (e: 'toggle', key: QCMenuKey, expanded: boolean): void
 }>()
 
+const { t } = useLocale()
 const rootRef = ref<HTMLElement | null>(null)
 
 function collectExpandableKeys(list: QCMenuItem[]): QCMenuKey[] {
@@ -125,7 +127,7 @@ function handleToggle(item: QCMenuItem) {
 <template>
   <nav
     ref="rootRef"
-    aria-label="Navigation menu"
+    :aria-label="t('menu.ariaLabel')"
     class="qc-menu"
     :class="[`qc-menu--${mode}`, { 'is-collapsed': collapsed }]"
   >

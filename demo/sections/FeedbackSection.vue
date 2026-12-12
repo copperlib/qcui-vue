@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { toast } from '../../src/main'
+import { useDemoI18n } from '../i18n'
 
+const { dm } = useDemoI18n()
 const modalOpen = ref(false)
 const drawerOpen = ref(false)
 const spinning = ref(false)
@@ -9,38 +11,65 @@ const spinning = ref(false)
 
 <template>
   <div class="demo-stack">
-    <QCCard title="Alerts">
+    <QCCard :title="dm.gallery.feedback.alertsTitle">
       <QCSpace direction="vertical" align="stretch" size="sm" fill>
-        <QCAlert type="info" title="Info" description="QCUI uses CSS variables for easy theming." />
-        <QCAlert type="success" title="Success" description="Library bundle built successfully." closable />
-        <QCAlert type="warning" title="Warning" description="Remember to import qcui-vue/style.css." />
-        <QCAlert type="danger" title="Error" description="Connection failed. Please retry." />
+        <QCAlert
+          type="info"
+          :title="dm.gallery.feedback.infoTitle"
+          :description="dm.gallery.feedback.infoDesc"
+        />
+        <QCAlert
+          type="success"
+          :title="dm.gallery.feedback.successTitle"
+          :description="dm.gallery.feedback.successDesc"
+          closable
+        />
+        <QCAlert
+          type="warning"
+          :title="dm.gallery.feedback.warningTitle"
+          :description="dm.gallery.feedback.warningDesc"
+        />
+        <QCAlert
+          type="danger"
+          :title="dm.gallery.feedback.errorTitle"
+          :description="dm.gallery.feedback.errorDesc"
+        />
       </QCSpace>
     </QCCard>
 
-    <QCCard title="Modal, Drawer, Tooltip, Popover & Toast">
+    <QCCard :title="dm.gallery.feedback.overlaysTitle">
       <QCSpace wrap>
-        <QCButton @click="modalOpen = true">Open Modal</QCButton>
-        <QCButton variant="secondary" @click="drawerOpen = true">Open Drawer</QCButton>
-        <QCButton variant="outline" @click="toast.success('Saved changes!', { title: 'Success' })">
-          Trigger Toast
+        <QCButton @click="modalOpen = true">{{ dm.gallery.feedback.openModal }}</QCButton>
+        <QCButton variant="secondary" @click="drawerOpen = true">
+          {{ dm.gallery.feedback.openDrawer }}
         </QCButton>
-        <QCTooltip content="Helpful tooltip hint" placement="top">
-          <QCButton variant="ghost">Hover Tooltip</QCButton>
+        <QCButton
+          variant="outline"
+          @click="
+            toast.success(dm.gallery.feedback.toastMsg, { title: dm.gallery.feedback.toastTitle })
+          "
+        >
+          {{ dm.gallery.feedback.triggerToast }}
+        </QCButton>
+        <QCTooltip :content="dm.gallery.feedback.tooltipHint" placement="top">
+          <QCButton variant="ghost">{{ dm.gallery.feedback.hoverTooltip }}</QCButton>
         </QCTooltip>
-        <QCPopover title="Popover Title" content="Rich contextual content inside a popover.">
-          <QCButton variant="outline">Click Popover</QCButton>
+        <QCPopover
+          :title="dm.gallery.feedback.popoverTitle"
+          :content="dm.gallery.feedback.popoverContent"
+        >
+          <QCButton variant="outline">{{ dm.gallery.feedback.clickPopover }}</QCButton>
         </QCPopover>
       </QCSpace>
     </QCCard>
 
-    <QCCard title="Spinner Overlay">
-      <QCSpinner :loading="spinning" label="Loading data...">
+    <QCCard :title="dm.gallery.feedback.spinnerTitle">
+      <QCSpinner :loading="spinning" :label="dm.gallery.feedback.spinnerLabel">
         <div style="padding: 16px; border: 1px dashed var(--qc-border); border-radius: 6px">
           <QCSpace justify="between" fill>
-            <span>Wrapped panel content</span>
+            <span>{{ dm.gallery.feedback.wrappedContent }}</span>
             <QCButton size="sm" @click="spinning = !spinning">
-              {{ spinning ? 'Stop' : 'Start' }} Loading
+              {{ spinning ? dm.gallery.feedback.stopLoading : dm.gallery.feedback.startLoading }}
             </QCButton>
           </QCSpace>
         </div>
@@ -49,22 +78,24 @@ const spinning = ref(false)
 
     <QCModal
       v-model="modalOpen"
-      title="Confirm Action"
+      :title="dm.gallery.feedback.modalTitle"
       @confirm="
         () => {
           modalOpen = false
-          toast.info('Confirmed!')
+          toast.info(dm.gallery.feedback.modalConfirmed)
         }
       "
     >
-      Are you sure you want to deploy this component update?
+      {{ dm.gallery.feedback.modalBody }}
     </QCModal>
 
-    <QCDrawer v-model="drawerOpen" title="Inspector Drawer">
-      <p>Side panel content with Escape key and backdrop dismissal.</p>
+    <QCDrawer v-model="drawerOpen" :title="dm.gallery.feedback.drawerTitle">
+      <p>{{ dm.gallery.feedback.drawerBody }}</p>
       <template #footer>
         <QCSpace justify="end" fill>
-          <QCButton variant="outline" @click="drawerOpen = false">Close</QCButton>
+          <QCButton variant="outline" @click="drawerOpen = false">
+            {{ dm.gallery.feedback.close }}
+          </QCButton>
         </QCSpace>
       </template>
     </QCDrawer>

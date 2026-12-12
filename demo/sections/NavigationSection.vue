@@ -9,7 +9,9 @@ import {
   type QCTreeKey,
   type QCTreeNodeData,
 } from '../../src/main'
+import { useDemoI18n } from '../i18n'
 
+const { dm, formatDemo } = useDemoI18n()
 const page = ref(2)
 const pageSize = ref(10)
 const activeStep = ref(1)
@@ -71,24 +73,34 @@ const treeData: QCTreeNodeData[] = [
 ]
 
 function onDropdownSelect(key: string | number) {
-  toast.info(`Selected action: ${key}`)
+  toast.info(formatDemo(dm.value.gallery.nav.selectedAction, { key: String(key) }))
 }
 </script>
 
 <template>
   <div class="demo-stack">
-    <QCCard title="Sidebar Menu (QCMenu)">
+    <QCCard :title="dm.gallery.nav.menuTitle">
       <template #extra>
-        <QCSwitch v-model="menuCollapsed" size="sm" active-text="Collapsed" inactive-text="Expanded" />
+        <QCSwitch
+          v-model="menuCollapsed"
+          size="sm"
+          :active-text="dm.gallery.nav.collapsed"
+          :inactive-text="dm.gallery.nav.expanded"
+        />
       </template>
       <div style="max-width: 260px; border: 1px solid var(--qc-border); border-radius: 8px; padding: 8px">
         <QCMenu v-model="activeMenu" :items="menuItems" :collapsed="menuCollapsed" default-expand-all />
       </div>
     </QCCard>
 
-    <QCCard title="Tree Menu (QCTree)">
+    <QCCard :title="dm.gallery.nav.treeTitle">
       <QCSpace direction="vertical" align="stretch" size="sm" fill>
-        <QCInput v-model="treeFilter" size="sm" placeholder="Filter tree nodes..." clearable />
+        <QCInput
+          v-model="treeFilter"
+          size="sm"
+          :placeholder="dm.gallery.nav.treeFilter"
+          clearable
+        />
         <QCTree
           v-model="selectedTreeNode"
           v-model:checked-keys="checkedTreeNodes"
@@ -101,12 +113,12 @@ function onDropdownSelect(key: string | number) {
       </QCSpace>
     </QCCard>
 
-    <QCCard title="Breadcrumb & Dropdown">
+    <QCCard :title="dm.gallery.nav.breadcrumbTitle">
       <QCSpace justify="between" wrap fill>
         <QCBreadcrumb :items="breadcrumbItems" />
         <QCDropdown :items="dropdownItems" @select="onDropdownSelect">
           <QCButton variant="outline" size="sm">
-            Actions
+            {{ dm.gallery.nav.actions }}
             <template #suffix>
               <QCIcon name="chevron-down" :size="14" />
             </template>
@@ -115,7 +127,7 @@ function onDropdownSelect(key: string | number) {
       </QCSpace>
     </QCCard>
 
-    <QCCard title="Pagination">
+    <QCCard :title="dm.gallery.nav.paginationTitle">
       <QCPagination
         v-model="page"
         v-model:page-size="pageSize"
@@ -126,15 +138,15 @@ function onDropdownSelect(key: string | number) {
       />
     </QCCard>
 
-    <QCCard title="Steps">
+    <QCCard :title="dm.gallery.nav.stepsTitle">
       <QCSpace direction="vertical" align="start" size="md" fill>
         <QCSteps :active="activeStep" :items="steps" clickable @step-click="activeStep = $event" />
         <QCSpace>
           <QCButton size="sm" variant="outline" :disabled="activeStep <= 0" @click="activeStep--">
-            Prev
+            {{ dm.gallery.nav.prev }}
           </QCButton>
           <QCButton size="sm" :disabled="activeStep >= steps.length" @click="activeStep++">
-            Next
+            {{ dm.gallery.nav.next }}
           </QCButton>
         </QCSpace>
       </QCSpace>

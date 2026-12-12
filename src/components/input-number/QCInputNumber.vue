@@ -2,6 +2,7 @@
 import { computed, inject, ref } from 'vue'
 import type { QCSize } from '../../utils/types'
 import { FORM_ITEM_KEY } from '../form/context'
+import { useLocale } from '../../locale'
 import QCIcon from '../icon/QCIcon.vue'
 
 defineOptions({ name: 'QCInputNumber' })
@@ -38,6 +39,7 @@ const emit = defineEmits<{
 }>()
 
 const formItem = inject(FORM_ITEM_KEY, null)
+const { t } = useLocale()
 const isFocused = ref(false)
 const userText = ref<string | null>(null)
 
@@ -153,7 +155,7 @@ function handleKeydown(event: KeyboardEvent) {
       type="button"
       class="qc-input-number__btn qc-input-number__btn--dec"
       :disabled="!canDecrease"
-      aria-label="Decrease value"
+      :aria-label="t('inputNumber.decrease')"
       @mousedown.prevent
       @click="stepBy(-step)"
     >
@@ -183,7 +185,7 @@ function handleKeydown(event: KeyboardEvent) {
       type="button"
       class="qc-input-number__btn qc-input-number__btn--inc"
       :disabled="!canIncrease"
-      aria-label="Increase value"
+      :aria-label="t('inputNumber.increase')"
       @mousedown.prevent
       @click="stepBy(step)"
     >

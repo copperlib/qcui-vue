@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import { useLocale } from '../../locale'
 import type { QCSize } from '../../utils/types'
 import QCIcon from '../icon/QCIcon.vue'
 
@@ -20,6 +21,7 @@ const props = withDefaults(
   },
 )
 
+const { t } = useLocale()
 const imgError = ref(false)
 
 watch(
@@ -63,7 +65,7 @@ const customStyle = computed(() => {
     <img
       v-if="src && !imgError"
       :src="src"
-      :alt="alt || name || 'Avatar'"
+      :alt="alt || name || t('avatar.alt')"
       class="qc-avatar__img"
       @error="imgError = true"
     />

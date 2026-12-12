@@ -1,18 +1,20 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import type { QCTableColumn } from '../../src/main'
+import { useDemoI18n } from '../i18n'
 
+const { dm } = useDemoI18n()
 const activeTab = ref('table')
 const activeCollapse = ref(['1'])
 const skeletonLoading = ref(true)
 const selectedKeys = ref<Array<string | number>>([1])
 
-const columns: QCTableColumn[] = [
-  { key: 'name', title: 'Component', sortable: true },
-  { key: 'category', title: 'Category', sortable: true },
-  { key: 'status', title: 'Status' },
-  { key: 'size', title: 'Bundle', align: 'right', sortable: true },
-]
+const columns = computed<QCTableColumn[]>(() => [
+  { key: 'name', title: dm.value.gallery.data.colComponent, sortable: true },
+  { key: 'category', title: dm.value.gallery.data.colCategory, sortable: true },
+  { key: 'status', title: dm.value.gallery.data.colStatus },
+  { key: 'size', title: dm.value.gallery.data.colBundle, align: 'right', sortable: true },
+])
 
 const rows = [
   { id: 1, name: 'QCButton', category: 'Basic', status: 'Stable', size: 2.1 },
@@ -24,14 +26,14 @@ const rows = [
 
 <template>
   <div class="demo-stack">
-    <QCCard title="Badges, Tags, Avatars & Progress">
+    <QCCard :title="dm.gallery.data.badgesTitle">
       <QCSpace direction="vertical" align="start" size="md" fill>
         <QCSpace size="lg" wrap>
           <QCBadge :value="5">
-            <QCButton size="sm" variant="outline">Inbox</QCButton>
+            <QCButton size="sm" variant="outline">{{ dm.gallery.data.inbox }}</QCButton>
           </QCBadge>
           <QCBadge :value="120" :max="99" variant="primary">
-            <QCButton size="sm" variant="outline">Updates</QCButton>
+            <QCButton size="sm" variant="outline">{{ dm.gallery.data.updates }}</QCButton>
           </QCBadge>
           <QCBadge dot variant="success">
             <QCAvatar name="Alice Chen" />
@@ -40,11 +42,11 @@ const rows = [
         </QCSpace>
 
         <QCSpace wrap>
-          <QCTag>Default</QCTag>
-          <QCTag variant="primary">Primary</QCTag>
-          <QCTag variant="success" effect="solid">Success</QCTag>
-          <QCTag variant="warning" effect="outline" round>Warning</QCTag>
-          <QCTag variant="danger" closable>Closable</QCTag>
+          <QCTag>{{ dm.gallery.data.defaultTag }}</QCTag>
+          <QCTag variant="primary">{{ dm.gallery.data.primaryTag }}</QCTag>
+          <QCTag variant="success" effect="solid">{{ dm.gallery.data.successTag }}</QCTag>
+          <QCTag variant="warning" effect="outline" round>{{ dm.gallery.data.warningTag }}</QCTag>
+          <QCTag variant="danger" closable>{{ dm.gallery.data.closableTag }}</QCTag>
         </QCSpace>
 
         <div style="width: 100%; display: flex; flex-direction: column; gap: 10px">
@@ -58,9 +60,9 @@ const rows = [
       </QCSpace>
     </QCCard>
 
-    <QCCard title="Tabs, Table, Collapse & Skeleton">
+    <QCCard :title="dm.gallery.data.tabsTitle">
       <QCTabs v-model="activeTab" variant="line">
-        <QCTabPane name="table" label="Data Table">
+        <QCTabPane name="table" :label="dm.gallery.data.tabTable">
           <QCTable
             v-model:selected-keys="selectedKeys"
             :columns="columns"
@@ -68,32 +70,35 @@ const rows = [
             selectable
             striped
           >
-            <template #cell-status="{ value }">
-              <QCTag size="sm" variant="success">{{ value }}</QCTag>
+            <template #cell-status>
+              <QCTag size="sm" variant="success">{{ dm.gallery.data.stable }}</QCTag>
             </template>
             <template #cell-size="{ value }"> {{ value }} KB </template>
           </QCTable>
         </QCTabPane>
 
-        <QCTabPane name="collapse" label="Collapse">
+        <QCTabPane name="collapse" :label="dm.gallery.data.tabCollapse">
           <QCCollapse v-model="activeCollapse">
-            <QCCollapseItem name="1" title="What is QCUI Vue?">
-              A lightweight, compact, TypeScript-first Vue 3 component library with built-in dark
-              mode and CSS custom property tokens.
+            <QCCollapseItem name="1" :title="dm.gallery.data.q1">
+              {{ dm.gallery.data.a1 }}
             </QCCollapseItem>
-            <QCCollapseItem name="2" title="Does it support tree-shaking?">
-              Yes. Import individual components directly or install the full plugin via app.use(qcui).
+            <QCCollapseItem name="2" :title="dm.gallery.data.q2">
+              {{ dm.gallery.data.a2 }}
             </QCCollapseItem>
           </QCCollapse>
         </QCTabPane>
 
-        <QCTabPane name="skeleton" label="Skeleton & Empty">
+        <QCTabPane name="skeleton" :label="dm.gallery.data.tabSkeleton">
           <QCSpace direction="vertical" align="start" size="md" fill>
-            <QCSwitch v-model="skeletonLoading" active-text="Loading" inactive-text="Loaded" />
+            <QCSwitch
+              v-model="skeletonLoading"
+              :active-text="dm.gallery.data.loading"
+              :inactive-text="dm.gallery.data.loaded"
+            />
             <QCSkeleton :loading="skeletonLoading" avatar :rows="3">
               <QCEmpty
-                title="All caught up"
-                description="No pending tasks remain in your queue."
+                :title="dm.gallery.data.emptyTitle"
+                :description="dm.gallery.data.emptyDesc"
               />
             </QCSkeleton>
           </QCSpace>

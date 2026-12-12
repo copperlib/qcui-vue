@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useLocale } from '../../locale'
 import QCCheckbox from '../checkbox/QCCheckbox.vue'
 import QCIcon from '../icon/QCIcon.vue'
 import type { QCTreeKey, QCTreeNodeData } from './types'
@@ -34,6 +35,8 @@ defineSlots<{
   label?: (props: { node: QCTreeNodeData }) => unknown
   extra?: (props: { node: QCTreeNodeData }) => unknown
 }>()
+
+const { t } = useLocale()
 
 const hasChildren = computed(() => Boolean(props.node.children && props.node.children.length > 0))
 const isExpanded = computed(() => props.expandedKeys.includes(props.node.key))
@@ -87,7 +90,7 @@ function handleCheck(val: boolean) {
         v-if="hasChildren"
         type="button"
         class="qc-tree__expander"
-        :aria-label="isExpanded ? 'Collapse node' : 'Expand node'"
+        :aria-label="isExpanded ? t('tree.collapse') : t('tree.expand')"
         @click.stop="handleToggle"
       >
         <QCIcon name="chevron-right" :size="13" class="qc-tree__arrow" />

@@ -11,6 +11,7 @@ import type {
   QCCheckboxGroup,
   QCCollapse,
   QCCollapseItem,
+  QCConfigProvider,
   QCDivider,
   QCDrawer,
   QCDropdown,
@@ -58,6 +59,7 @@ declare module 'vue' {
     QCCheckboxGroup: typeof QCCheckboxGroup
     QCCollapse: typeof QCCollapse
     QCCollapseItem: typeof QCCollapseItem
+    QCConfigProvider: typeof QCConfigProvider
     QCDivider: typeof QCDivider
     QCDrawer: typeof QCDrawer
     QCDropdown: typeof QCDropdown

@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { useTheme } from '../src/main'
+import { computed, ref, watch } from 'vue'
+import { locales, setLocale, useTheme, type QCSelectOption } from '../src/main'
+import { useDemoI18n } from './i18n'
 import BasicSection from './sections/BasicSection.vue'
 import DashboardDemo from './sections/DashboardDemo.vue'
 import DataSection from './sections/DataSection.vue'
@@ -18,19 +19,42 @@ const initialSection: SectionKey = validSections.includes(sectionParam as Sectio
   ? (sectionParam as SectionKey)
   : 'all'
 
+const localeParam = params?.get('locale')
+const initialLocale = localeParam && localeParam in locales ? localeParam : 'en-US'
+
 const { theme, toggleTheme } = useTheme(initialTheme)
+const currentLocale = ref<string>(initialLocale)
+watch(
+  currentLocale,
+  (loc) => {
+    setLocale(loc)
+  },
+  { immediate: true },
+)
+const { dm } = useDemoI18n()
 const viewMode = ref<'dashboard' | 'gallery'>(initialView)
 const activeSection = ref<SectionKey>(initialSection)
 const search = ref('')
 
-const navItems = [
-  { key: 'all', label: 'All Components' },
-  { key: 'basic', label: 'Basic & Layout' },
-  { key: 'form', label: 'Form & Inputs' },
-  { key: 'data', label: 'Data Display' },
-  { key: 'navigation', label: 'Navigation' },
-  { key: 'feedback', label: 'Feedback & Overlays' },
-] as const
+const localeOptions: QCSelectOption[] = [
+  { label: 'English (en-US)', value: 'en-US' },
+  { label: '简体中文 (zh-CN)', value: 'zh-CN' },
+  { label: '繁體中文 (zh-TW)', value: 'zh-TW' },
+  { label: '日本語 (ja-JP)', value: 'ja-JP' },
+  { label: '한국어 (ko-KR)', value: 'ko-KR' },
+  { label: 'Español (es-ES)', value: 'es-ES' },
+  { label: 'Français (fr-FR)', value: 'fr-FR' },
+  { label: 'Deutsch (de-DE)', value: 'de-DE' },
+]
+
+const navItems = computed(() => [
+  { key: 'all' as const, label: dm.value.app.nav.all },
+  { key: 'basic' as const, label: dm.value.app.nav.basic },
+  { key: 'form' as const, label: dm.value.app.nav.form },
+  { key: 'data' as const, label: dm.value.app.nav.data },
+  { key: 'navigation' as const, label: dm.value.app.nav.navigation },
+  { key: 'feedback' as const, label: dm.value.app.nav.feedback },
+])
 
 const visibleSections = computed(() => {
   const q = search.value.trim().toLowerCase()
@@ -56,11 +80,11 @@ const visibleSections = computed(() => {
 </script>
 
 <template>
-  <div class="demo-shell">
+  <QCConfigProvider :locale="currentLocale" class="demo-shell">
     <header class="demo-header">
       <div class="demo-brand">
         <strong>QCUI Vue</strong>
-        <QCTag size="sm" variant="primary">43 Components</QCTag>
+        <QCTag size="sm" variant="primary">{{ dm.app.badge }}</QCTag>
       </div>
 
       <QCSpace wrap>
@@ -69,13 +93,13 @@ const visibleSections = computed(() => {
             :variant="viewMode === 'dashboard' ? 'primary' : 'outline'"
             @click="viewMode = 'dashboard'"
           >
-            Dashboard
+            {{ dm.app.dashboard }}
           </QCButton>
           <QCButton
             :variant="viewMode === 'gallery' ? 'primary' : 'outline'"
             @click="viewMode = 'gallery'"
           >
-            Component Gallery
+            {{ dm.app.gallery }}
           </QCButton>
         </QCButtonGroup>
 
@@ -83,7 +107,7 @@ const visibleSections = computed(() => {
           v-if="viewMode === 'gallery'"
           v-model="search"
           size="sm"
-          placeholder="Filter sections..."
+          :placeholder="dm.app.filterSections"
           clearable
           style="width: 200px"
         >
@@ -92,11 +116,18 @@ const visibleSections = computed(() => {
           </template>
         </QCInput>
 
+        <QCSelect
+          v-model="currentLocale"
+          size="sm"
+          :options="localeOptions"
+          style="width: 175px"
+        />
+
         <QCButton size="sm" variant="outline" @click="toggleTheme">
           <template #prefix>
             <QCIcon :name="theme === 'dark' ? 'sun' : 'moon'" :size="14" />
           </template>
-          {{ theme === 'dark' ? 'Light' : 'Dark' }}
+          {{ theme === 'dark' ? dm.app.light : dm.app.dark }}
         </QCButton>
       </QCSpace>
     </header>
@@ -129,7 +160,7 @@ const visibleSections = computed(() => {
     </div>
 
     <QCToastContainer />
-  </div>
+  </QCConfigProvider>
 </template>
 
 <style>

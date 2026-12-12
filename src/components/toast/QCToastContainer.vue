@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted } from 'vue'
+import { useLocale } from '../../locale'
 import QCIcon, { type QCIconName } from '../icon/QCIcon.vue'
 import {
   registerToastContainer,
@@ -21,6 +22,8 @@ const props = withDefaults(
     managed: false,
   },
 )
+
+const { t } = useLocale()
 
 onMounted(() => {
   if (props.position) {
@@ -69,7 +72,7 @@ function iconFor(type: QCToastType): QCIconName {
         v-if="item.closable"
         type="button"
         class="qc-toast__close"
-        aria-label="Dismiss notification"
+        :aria-label="t('toast.dismiss')"
         @click="toast.dismiss(item.id)"
       >
         <QCIcon name="close" :size="14" />

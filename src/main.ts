@@ -4,9 +4,17 @@ import type {} from './global-components'
 
 import { components } from './components'
 import { toast, useToast } from './components/toast/toast'
+import { setLocale, type QCLocale } from './locale'
 
-export const qcui: Plugin = {
-  install(app) {
+export interface QCUIOptions {
+  locale?: QCLocale | string
+}
+
+export const qcui: Plugin<[QCUIOptions?]> = {
+  install(app, options) {
+    if (options?.locale) {
+      setLocale(options.locale)
+    }
     Object.entries(components).forEach(([name, component]) => {
       app.component(name, component)
     })
@@ -17,6 +25,7 @@ export const qcui: Plugin = {
 export default qcui
 
 export * from './components'
+export * from './locale'
 export { toast, useToast }
 export { useTheme } from './composables/useTheme'
 

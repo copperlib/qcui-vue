@@ -2,6 +2,7 @@
 import { computed, toRef, watch } from 'vue'
 import { useEscapeKey } from '../../composables/useEscapeKey'
 import { useScrollLock } from '../../composables/useScrollLock'
+import { useLocale } from '../../locale'
 import type { QCDrawerPlacement } from '../../utils/types'
 import QCIcon from '../icon/QCIcon.vue'
 
@@ -35,6 +36,7 @@ const emit = defineEmits<{
   (e: 'close'): void
 }>()
 
+const { t } = useLocale()
 const isOpen = toRef(props, 'modelValue')
 
 useScrollLock(isOpen)
@@ -79,7 +81,7 @@ function handleMaskClick() {
       <div
         role="dialog"
         aria-modal="true"
-        :aria-label="title || 'Drawer'"
+        :aria-label="title || t('drawer.drawer')"
         class="qc-drawer"
         :class="`qc-drawer--${placement}`"
         :style="panelStyle"
@@ -92,7 +94,7 @@ function handleMaskClick() {
             v-if="closable"
             type="button"
             class="qc-drawer__close"
-            aria-label="Close drawer"
+            :aria-label="t('drawer.close')"
             @click="close"
           >
             <QCIcon name="close" :size="16" />

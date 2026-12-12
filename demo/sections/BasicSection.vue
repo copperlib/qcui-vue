@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { QCIconName } from '../../src/main'
+import { useDemoI18n } from '../i18n'
 
+const { dm } = useDemoI18n()
 const loading = ref(false)
 const iconNames: QCIconName[] = [
   'check',
@@ -42,40 +44,40 @@ function triggerLoading() {
 
 <template>
   <div class="demo-stack">
-    <QCCard title="Buttons & Button Group" subtitle="Variants, sizes, shapes, and loading states">
+    <QCCard :title="dm.gallery.basic.buttonsTitle" :subtitle="dm.gallery.basic.buttonsSub">
       <QCSpace direction="vertical" align="start" size="md" fill>
         <QCSpace wrap>
-          <QCButton variant="primary">Primary</QCButton>
-          <QCButton variant="secondary">Secondary</QCButton>
-          <QCButton variant="outline">Outline</QCButton>
-          <QCButton variant="ghost">Ghost</QCButton>
-          <QCButton variant="danger">Danger</QCButton>
-          <QCButton variant="link">Link</QCButton>
+          <QCButton variant="primary">{{ dm.gallery.basic.primary }}</QCButton>
+          <QCButton variant="secondary">{{ dm.gallery.basic.secondary }}</QCButton>
+          <QCButton variant="outline">{{ dm.gallery.basic.outline }}</QCButton>
+          <QCButton variant="ghost">{{ dm.gallery.basic.ghost }}</QCButton>
+          <QCButton variant="danger">{{ dm.gallery.basic.danger }}</QCButton>
+          <QCButton variant="link">{{ dm.gallery.basic.link }}</QCButton>
         </QCSpace>
 
         <QCSpace wrap>
-          <QCButton size="sm">Small</QCButton>
-          <QCButton size="md">Medium</QCButton>
-          <QCButton size="lg">Large</QCButton>
-          <QCButton round variant="outline">Rounded</QCButton>
+          <QCButton size="sm">{{ dm.gallery.basic.small }}</QCButton>
+          <QCButton size="md">{{ dm.gallery.basic.medium }}</QCButton>
+          <QCButton size="lg">{{ dm.gallery.basic.large }}</QCButton>
+          <QCButton round variant="outline">{{ dm.gallery.basic.rounded }}</QCButton>
           <QCButton circle variant="secondary" aria-label="Search">
             <QCIcon name="search" />
           </QCButton>
           <QCButton :loading="loading" @click="triggerLoading">
-            {{ loading ? 'Saving...' : 'Click to Load' }}
+            {{ loading ? dm.gallery.basic.saving : dm.gallery.basic.clickToLoad }}
           </QCButton>
-          <QCButton disabled>Disabled</QCButton>
+          <QCButton disabled>{{ dm.gallery.basic.disabled }}</QCButton>
         </QCSpace>
 
         <QCButtonGroup size="sm">
-          <QCButton variant="outline">Day</QCButton>
-          <QCButton variant="outline">Week</QCButton>
-          <QCButton variant="outline">Month</QCButton>
+          <QCButton variant="outline">{{ dm.gallery.basic.day }}</QCButton>
+          <QCButton variant="outline">{{ dm.gallery.basic.week }}</QCButton>
+          <QCButton variant="outline">{{ dm.gallery.basic.month }}</QCButton>
         </QCButtonGroup>
       </QCSpace>
     </QCCard>
 
-    <QCCard title="Icons" subtitle="Built-in crisp 24px SVG stroke icons">
+    <QCCard :title="dm.gallery.basic.iconsTitle" :subtitle="dm.gallery.basic.iconsSub">
       <div class="demo-icon-grid">
         <div v-for="name in iconNames" :key="name" class="demo-icon-cell">
           <QCIcon :name="name" :size="20" />
@@ -84,20 +86,20 @@ function triggerLoading() {
       </div>
     </QCCard>
 
-    <QCCard title="Card, Divider & Space" subtitle="Layout containers and separators">
-      <p style="margin: 0">Compact card content with a divider below.</p>
-      <QCDivider>Section</QCDivider>
+    <QCCard :title="dm.gallery.basic.cardTitle" :subtitle="dm.gallery.basic.cardSub">
+      <p style="margin: 0">{{ dm.gallery.basic.cardBody }}</p>
+      <QCDivider>{{ dm.gallery.basic.section }}</QCDivider>
       <QCSpace>
-        <span>Left</span>
+        <span>{{ dm.gallery.basic.left }}</span>
         <QCDivider direction="vertical" />
-        <span>Middle</span>
+        <span>{{ dm.gallery.basic.middle }}</span>
         <QCDivider direction="vertical" dashed />
-        <span>Right</span>
+        <span>{{ dm.gallery.basic.right }}</span>
       </QCSpace>
       <template #footer>
         <QCSpace justify="end" fill>
-          <QCButton size="sm" variant="ghost">Cancel</QCButton>
-          <QCButton size="sm">Apply</QCButton>
+          <QCButton size="sm" variant="ghost">{{ dm.gallery.basic.cancel }}</QCButton>
+          <QCButton size="sm">{{ dm.gallery.basic.apply }}</QCButton>
         </QCSpace>
       </template>
     </QCCard>

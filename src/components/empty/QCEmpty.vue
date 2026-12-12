@@ -1,20 +1,24 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useLocale } from '../../locale'
 import type { QCSize } from '../../utils/types'
 import QCIcon from '../icon/QCIcon.vue'
 
 defineOptions({ name: 'QCEmpty' })
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     title?: string
     description?: string
     size?: QCSize
   }>(),
   {
-    title: 'No Data',
     size: 'md',
   },
 )
+
+const { t } = useLocale()
+const resolvedTitle = computed(() => (props.title !== undefined ? props.title : t('empty.title')))
 </script>
 
 <template>
@@ -24,7 +28,7 @@ withDefaults(
         <QCIcon name="inbox" :size="size === 'sm' ? 28 : size === 'lg' ? 48 : 36" />
       </slot>
     </div>
-    <div v-if="title" class="qc-empty__title">{{ title }}</div>
+    <div v-if="resolvedTitle" class="qc-empty__title">{{ resolvedTitle }}</div>
     <div v-if="description" class="qc-empty__description">{{ description }}</div>
     <div v-if="$slots.default" class="qc-empty__actions">
       <slot />

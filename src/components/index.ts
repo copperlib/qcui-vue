@@ -12,6 +12,7 @@ import QCCheckbox from './checkbox/QCCheckbox.vue'
 import QCCheckboxGroup from './checkbox/QCCheckboxGroup.vue'
 import QCCollapse from './collapse/QCCollapse.vue'
 import QCCollapseItem from './collapse/QCCollapseItem.vue'
+import QCConfigProvider from './config-provider/QCConfigProvider.vue'
 import QCDivider from './divider/QCDivider.vue'
 import QCDrawer from './drawer/QCDrawer.vue'
 import QCDropdown from './dropdown/QCDropdown.vue'
@@ -57,6 +58,7 @@ export const components: Record<string, Component> = {
   QCCheckboxGroup,
   QCCollapse,
   QCCollapseItem,
+  QCConfigProvider,
   QCDivider,
   QCDrawer,
   QCDropdown,
@@ -103,6 +105,7 @@ export {
   QCCheckboxGroup,
   QCCollapse,
   QCCollapseItem,
+  QCConfigProvider,
   QCDivider,
   QCDrawer,
   QCDropdown,

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocale } from '../../locale'
 import type { QCSize, QCStatus } from '../../utils/types'
 import QCIcon from '../icon/QCIcon.vue'
 
@@ -27,6 +28,8 @@ const emit = defineEmits<{
   (e: 'close', event: MouseEvent): void
   (e: 'click', event: MouseEvent): void
 }>()
+
+const { t } = useLocale()
 
 function handleClick(event: MouseEvent) {
   if (props.disabled) return
@@ -58,7 +61,7 @@ function handleClose(event: MouseEvent) {
       type="button"
       class="qc-tag__close"
       :disabled="disabled"
-      aria-label="Remove tag"
+      :aria-label="t('tag.remove')"
       @click.stop="handleClose"
     >
       <QCIcon name="close" :size="12" />

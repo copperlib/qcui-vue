@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, inject, onBeforeUnmount, onMounted, provide, ref } from 'vue'
 import type { QCValidationStatus } from '../../utils/types'
+import { useLocale } from '../../locale'
 import { FORM_ITEM_KEY, FORM_KEY } from './context'
 import type { QCFormItemInstance, QCFormRule, QCFormTrigger } from './types'
 
@@ -21,6 +22,7 @@ const props = withDefaults(
 )
 
 const form = inject(FORM_KEY, null)
+const { t } = useLocale()
 const internalError = ref<string>('')
 const initialValue = ref<unknown>(undefined)
 
@@ -79,30 +81,31 @@ function isEmpty(val: unknown): boolean {
 
 async function runRule(rule: QCFormRule, val: unknown): Promise<string | null> {
   if (rule.required && isEmpty(val)) {
-    return rule.message || `${props.label || props.prop || 'Field'} is required`
+    const fieldName = props.label || props.prop || t('form.field')
+    return rule.message || t('form.required', { field: fieldName })
   }
 
   if (!isEmpty(val)) {
     if (rule.min !== undefined) {
       const len = typeof val === 'number' ? val : Array.isArray(val) || typeof val === 'string' ? val.length : 0
       if (len < rule.min) {
-        return rule.message || `Minimum is ${rule.min}`
+        return rule.message || t('form.min', { min: rule.min })
       }
     }
     if (rule.max !== undefined) {
       const len = typeof val === 'number' ? val : Array.isArray(val) || typeof val === 'string' ? val.length : 0
       if (len > rule.max) {
-        return rule.message || `Maximum is ${rule.max}`
+        return rule.message || t('form.max', { max: rule.max })
       }
     }
     if (rule.pattern && typeof val === 'string' && !rule.pattern.test(val)) {
-      return rule.message || 'Invalid format'
+      return rule.message || t('form.pattern')
     }
   }
 
   if (rule.validator) {
     const res = await rule.validator(val, form?.value.model ?? {})
-    if (res === false) return rule.message || 'Validation failed'
+    if (res === false) return rule.message || t('form.validator')
     if (typeof res === 'string' && res.length > 0) return res
   }
 

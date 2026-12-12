@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, provide } from 'vue'
+import { useLocale } from '../../locale'
 import QCBreadcrumbItem from './QCBreadcrumbItem.vue'
 import { BREADCRUMB_KEY, type QCBreadcrumbItemData } from './context'
 
@@ -15,13 +16,15 @@ const props = withDefaults(
   },
 )
 
+const { t } = useLocale()
+
 provide(BREADCRUMB_KEY, {
   separator: computed(() => props.separator),
 })
 </script>
 
 <template>
-  <nav aria-label="Breadcrumb" class="qc-breadcrumb">
+  <nav :aria-label="t('breadcrumb.ariaLabel')" class="qc-breadcrumb">
     <ol class="qc-breadcrumb__list">
       <template v-if="items && items.length > 0">
         <QCBreadcrumbItem

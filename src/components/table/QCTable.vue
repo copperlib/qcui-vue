@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useLocale } from '../../locale'
 import QCCheckbox from '../checkbox/QCCheckbox.vue'
 import QCEmpty from '../empty/QCEmpty.vue'
 import QCIcon from '../icon/QCIcon.vue'
@@ -30,8 +31,12 @@ const props = withDefaults(
     loading: false,
     selectable: false,
     selectedKeys: () => [],
-    emptyText: 'No data available',
   },
+)
+
+const { t } = useLocale()
+const resolvedEmptyText = computed(() =>
+  props.emptyText !== undefined ? props.emptyText : t('table.emptyText'),
 )
 
 const emit = defineEmits<{
@@ -171,7 +176,7 @@ function toggleRow(key: string | number, checked: boolean) {
         <tr v-if="sortedData.length === 0">
           <td :colspan="columns.length + (selectable ? 1 : 0)" class="qc-table__empty-cell">
             <slot name="empty">
-              <QCEmpty size="sm" :title="emptyText" />
+              <QCEmpty size="sm" :title="resolvedEmptyText" />
             </slot>
           </td>
         </tr>

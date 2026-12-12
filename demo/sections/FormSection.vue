@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import { toast, type QCFormRules, type QCSelectOption } from '../../src/main'
+import { useDemoI18n } from '../i18n'
 
+const { dm, formatDemo } = useDemoI18n()
 const formRef = ref<{ validate: () => Promise<boolean>; resetFields: () => void } | null>(null)
 
 const formModel = reactive({
@@ -23,70 +25,78 @@ const roleOptions: QCSelectOption[] = [
   { label: 'Disabled Option', value: 'disabled', disabled: true },
 ]
 
-const formRules: QCFormRules = {
+const formRules = computed<QCFormRules>(() => ({
   username: [
-    { required: true, message: 'Username is required', trigger: 'blur' },
-    { min: 3, message: 'At least 3 characters', trigger: 'change' },
+    { required: true, message: dm.value.gallery.form.usernameRequired, trigger: 'blur' },
+    { min: 3, message: dm.value.gallery.form.usernameMin, trigger: 'change' },
   ],
   password: [
-    { required: true, message: 'Password is required', trigger: 'blur' },
-    { min: 6, message: 'At least 6 characters', trigger: 'blur' },
+    { required: true, message: dm.value.gallery.form.passwordRequired, trigger: 'blur' },
+    { min: 6, message: dm.value.gallery.form.passwordMin, trigger: 'blur' },
   ],
-}
+}))
 
 async function handleSubmit() {
   if (!formRef.value) return
   const valid = await formRef.value.validate()
   if (valid) {
-    toast.success(`Submitted profile for ${formModel.username}`)
+    toast.success(formatDemo(dm.value.gallery.form.submitted, { name: formModel.username }))
   } else {
-    toast.danger('Please fix the highlighted validation errors.')
+    toast.danger(dm.value.gallery.form.fixErrors)
   }
 }
 </script>
 
 <template>
   <div class="demo-stack">
-    <QCCard title="Inputs & Form Validation" subtitle="Live QCForm + QCFormItem validation with controls">
+    <QCCard :title="dm.gallery.form.title" :subtitle="dm.gallery.form.subtitle">
       <QCForm ref="formRef" :model="formModel" :rules="formRules" label-position="top">
         <div class="demo-grid-2">
-          <QCFormItem label="Username" prop="username" help="3+ characters">
-            <QCInput v-model="formModel.username" placeholder="Enter username" clearable>
+          <QCFormItem
+            :label="dm.gallery.form.username"
+            prop="username"
+            :help="dm.gallery.form.usernameHelp"
+          >
+            <QCInput
+              v-model="formModel.username"
+              :placeholder="dm.gallery.form.usernamePlaceholder"
+              clearable
+            >
               <template #prefix>
                 <QCIcon name="user" :size="14" />
               </template>
             </QCInput>
           </QCFormItem>
 
-          <QCFormItem label="Password" prop="password">
+          <QCFormItem :label="dm.gallery.form.password" prop="password">
             <QCInput
               v-model="formModel.password"
               type="password"
               show-password
-              placeholder="Enter password"
+              :placeholder="dm.gallery.form.passwordPlaceholder"
             />
           </QCFormItem>
 
-          <QCFormItem label="Role" prop="role">
+          <QCFormItem :label="dm.gallery.form.role" prop="role">
             <QCSelect v-model="formModel.role" :options="roleOptions" searchable clearable />
           </QCFormItem>
 
-          <QCFormItem label="Seats" prop="count">
+          <QCFormItem :label="dm.gallery.form.seats" prop="count">
             <QCInputNumber v-model="formModel.count" :min="1" :max="20" />
           </QCFormItem>
         </div>
 
-        <QCFormItem label="Bio" prop="bio">
+        <QCFormItem :label="dm.gallery.form.bio" prop="bio">
           <QCTextarea
             v-model="formModel.bio"
-            placeholder="Tell us about your team..."
+            :placeholder="dm.gallery.form.bioPlaceholder"
             :maxlength="120"
             show-count
             clearable
           />
         </QCFormItem>
 
-        <QCFormItem label="Skills">
+        <QCFormItem :label="dm.gallery.form.skills">
           <QCCheckboxGroup v-model="formModel.skills">
             <QCCheckbox value="vue" label="Vue 3" />
             <QCCheckbox value="ts" label="TypeScript" />
@@ -94,27 +104,33 @@ async function handleSubmit() {
           </QCCheckboxGroup>
         </QCFormItem>
 
-        <QCFormItem label="Plan">
+        <QCFormItem :label="dm.gallery.form.plan">
           <QCRadioGroup v-model="formModel.plan" variant="button">
-            <QCRadio value="free" label="Free" />
-            <QCRadio value="pro" label="Pro" />
-            <QCRadio value="team" label="Team" />
+            <QCRadio value="free" :label="dm.gallery.form.free" />
+            <QCRadio value="pro" :label="dm.gallery.form.pro" />
+            <QCRadio value="team" :label="dm.gallery.form.team" />
           </QCRadioGroup>
         </QCFormItem>
 
         <div class="demo-grid-2">
-          <QCFormItem label="Email Alerts">
-            <QCSwitch v-model="formModel.notifications" active-text="On" inactive-text="Off" />
+          <QCFormItem :label="dm.gallery.form.emailAlerts">
+            <QCSwitch
+              v-model="formModel.notifications"
+              :active-text="dm.gallery.form.on"
+              :inactive-text="dm.gallery.form.off"
+            />
           </QCFormItem>
 
-          <QCFormItem :label="`Threshold (${formModel.volume}%)`">
+          <QCFormItem :label="`${dm.gallery.form.threshold} (${formModel.volume}%)`">
             <QCSlider v-model="formModel.volume" :marks="{ 0: '0%', 50: '50%', 100: '100%' }" />
           </QCFormItem>
         </div>
 
         <QCSpace>
-          <QCButton type="submit" @click="handleSubmit">Validate &amp; Submit</QCButton>
-          <QCButton variant="outline" @click="formRef?.resetFields()">Reset</QCButton>
+          <QCButton type="submit" @click="handleSubmit">{{ dm.gallery.form.submit }}</QCButton>
+          <QCButton variant="outline" @click="formRef?.resetFields()">
+            {{ dm.gallery.form.reset }}
+          </QCButton>
         </QCSpace>
       </QCForm>
     </QCCard>

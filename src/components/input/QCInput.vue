@@ -2,6 +2,7 @@
 import { computed, inject, onMounted, ref } from 'vue'
 import type { QCSize, QCValidationStatus } from '../../utils/types'
 import { FORM_ITEM_KEY } from '../form/context'
+import { useLocale } from '../../locale'
 import QCIcon from '../icon/QCIcon.vue'
 
 defineOptions({ name: 'QCInput' })
@@ -48,6 +49,7 @@ const emit = defineEmits<{
 }>()
 
 const formItem = inject(FORM_ITEM_KEY, null)
+const { t } = useLocale()
 
 const inputRef = ref<HTMLInputElement | null>(null)
 const isFocused = ref(false)
@@ -178,7 +180,7 @@ defineExpose({
         v-if="showClearButton"
         type="button"
         class="qc-input__action"
-        aria-label="Clear input"
+        :aria-label="t('input.clear')"
         @mousedown.prevent
         @click="handleClear"
       >
@@ -189,7 +191,7 @@ defineExpose({
         v-if="showPassword && type === 'password'"
         type="button"
         class="qc-input__action"
-        :aria-label="passwordVisible ? 'Hide password' : 'Show password'"
+        :aria-label="passwordVisible ? t('input.hidePassword') : t('input.showPassword')"
         @mousedown.prevent
         @click="togglePassword"
       >

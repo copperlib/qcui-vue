@@ -2,6 +2,7 @@
 import { computed, toRef, watch } from 'vue'
 import { useEscapeKey } from '../../composables/useEscapeKey'
 import { useScrollLock } from '../../composables/useScrollLock'
+import { useLocale } from '../../locale'
 import QCButton, { type QCButtonVariant } from '../button/QCButton.vue'
 import QCIcon from '../icon/QCIcon.vue'
 
@@ -31,8 +32,6 @@ const props = withDefaults(
     closeOnEsc: true,
     centered: true,
     showFooter: true,
-    confirmText: 'Confirm',
-    cancelText: 'Cancel',
     confirmLoading: false,
     confirmVariant: 'primary',
     teleport: 'body',
@@ -46,6 +45,14 @@ const emit = defineEmits<{
   (e: 'open'): void
   (e: 'close'): void
 }>()
+
+const { t } = useLocale()
+const resolvedConfirmText = computed(() =>
+  props.confirmText !== undefined ? props.confirmText : t('modal.confirm'),
+)
+const resolvedCancelText = computed(() =>
+  props.cancelText !== undefined ? props.cancelText : t('modal.cancel'),
+)
 
 const isOpen = toRef(props, 'modelValue')
 
@@ -98,7 +105,7 @@ function handleConfirm() {
       <div
         role="dialog"
         aria-modal="true"
-        :aria-label="title || 'Dialog'"
+        :aria-label="title || t('modal.dialog')"
         class="qc-modal"
         :style="dialogStyle"
       >
@@ -110,7 +117,7 @@ function handleConfirm() {
             v-if="closable"
             type="button"
             class="qc-modal__close"
-            aria-label="Close modal"
+            :aria-label="t('modal.close')"
             @click="handleCancel"
           >
             <QCIcon name="close" :size="16" />
@@ -123,9 +130,9 @@ function handleConfirm() {
 
         <div v-if="showFooter || $slots.footer" class="qc-modal__footer">
           <slot name="footer">
-            <QCButton variant="outline" @click="handleCancel">{{ cancelText }}</QCButton>
+            <QCButton variant="outline" @click="handleCancel">{{ resolvedCancelText }}</QCButton>
             <QCButton :variant="confirmVariant" :loading="confirmLoading" @click="handleConfirm">
-              {{ confirmText }}
+              {{ resolvedConfirmText }}
             </QCButton>
           </slot>
         </div>

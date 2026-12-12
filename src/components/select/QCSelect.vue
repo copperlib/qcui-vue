@@ -3,6 +3,7 @@ import { computed, inject, nextTick, ref, watch } from 'vue'
 import { useClickOutside } from '../../composables/useClickOutside'
 import type { QCSize, QCValidationStatus } from '../../utils/types'
 import { FORM_ITEM_KEY } from '../form/context'
+import { useLocale } from '../../locale'
 import QCIcon from '../icon/QCIcon.vue'
 import type { QCSelectOption, QCSelectValue } from './types'
 
@@ -29,8 +30,6 @@ const props = withDefaults(
     searchable: false,
     clearable: false,
     disabled: false,
-    placeholder: 'Select...',
-    emptyText: 'No matching options',
   },
 )
 
@@ -42,8 +41,16 @@ const emit = defineEmits<{
 }>()
 
 const formItem = inject(FORM_ITEM_KEY, null)
+const { t } = useLocale()
 const rootRef = ref<HTMLElement | null>(null)
 const searchInputRef = ref<HTMLInputElement | null>(null)
+
+const resolvedPlaceholder = computed(() =>
+  props.placeholder !== undefined ? props.placeholder : t('select.placeholder'),
+)
+const resolvedEmptyText = computed(() =>
+  props.emptyText !== undefined ? props.emptyText : t('select.emptyText'),
+)
 
 const isOpen = ref(false)
 const searchQuery = ref('')
@@ -229,7 +236,7 @@ watch(filteredOptions, (opts) => {
             <button
               type="button"
               class="qc-select__tag-close"
-              aria-label="Remove item"
+              :aria-label="t('select.removeItem')"
               @click.stop="removeTag(item.value)"
             >
               <QCIcon name="close" :size="11" />
@@ -240,14 +247,14 @@ watch(filteredOptions, (opts) => {
         <span v-else-if="!multiple && selectedOptions.length > 0" class="qc-select__single">
           {{ selectedOptions[0].label }}
         </span>
-        <span v-else class="qc-select__placeholder">{{ placeholder }}</span>
+        <span v-else class="qc-select__placeholder">{{ resolvedPlaceholder }}</span>
       </div>
 
       <button
         v-if="clearable && hasSelection && !resolvedDisabled"
         type="button"
         class="qc-select__clear"
-        aria-label="Clear selection"
+        :aria-label="t('select.clear')"
         @click.stop="handleClear"
       >
         <QCIcon name="close" :size="14" />
@@ -266,7 +273,7 @@ watch(filteredOptions, (opts) => {
           v-model="searchQuery"
           type="text"
           class="qc-select__search-input"
-          placeholder="Search..."
+          :placeholder="t('select.searchPlaceholder')"
           @click.stop
         />
       </div>
@@ -291,7 +298,7 @@ watch(filteredOptions, (opts) => {
           <QCIcon v-if="isSelected(opt.value)" name="check" :size="14" />
         </li>
         <li v-if="filteredOptions.length === 0" class="qc-select__empty">
-          {{ emptyText }}
+          {{ resolvedEmptyText }}
         </li>
       </ul>
     </div>

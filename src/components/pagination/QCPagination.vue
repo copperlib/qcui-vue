@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useLocale } from '../../locale'
 import type { QCSize } from '../../utils/types'
 import QCIcon from '../icon/QCIcon.vue'
 
@@ -41,6 +42,7 @@ const emit = defineEmits<{
   (e: 'change', page: number, pageSize: number): void
 }>()
 
+const { t } = useLocale()
 const jumperText = ref('')
 
 const totalPages = computed(() => Math.max(1, Math.ceil(props.total / Math.max(1, props.pageSize))))
@@ -114,17 +116,17 @@ function handleJump() {
 
 <template>
   <nav
-    aria-label="Pagination"
+    :aria-label="t('pagination.ariaLabel')"
     class="qc-pagination"
     :class="[`qc-pagination--${size}`, { 'is-disabled': disabled }]"
   >
-    <span v-if="showTotal" class="qc-pagination__total">Total {{ total }}</span>
+    <span v-if="showTotal" class="qc-pagination__total">{{ t('pagination.total', { total }) }}</span>
 
     <button
       type="button"
       class="qc-pagination__btn"
       :disabled="disabled || currentPage <= 1"
-      aria-label="Previous page"
+      :aria-label="t('pagination.prev')"
       @click="goToPage(currentPage - 1)"
     >
       <QCIcon name="chevron-left" :size="14" />
@@ -159,7 +161,7 @@ function handleJump() {
       type="button"
       class="qc-pagination__btn"
       :disabled="disabled || currentPage >= totalPages"
-      aria-label="Next page"
+      :aria-label="t('pagination.next')"
       @click="goToPage(currentPage + 1)"
     >
       <QCIcon name="chevron-right" :size="14" />
@@ -170,14 +172,16 @@ function handleJump() {
       class="qc-pagination__size-select"
       :value="pageSize"
       :disabled="disabled"
-      aria-label="Page size"
+      :aria-label="t('pagination.pageSize')"
       @change="handleSizeChange"
     >
-      <option v-for="s in pageSizes" :key="s" :value="s">{{ s }} / page</option>
+      <option v-for="s in pageSizes" :key="s" :value="s">
+        {{ t('pagination.itemsPerPage', { size: s }) }}
+      </option>
     </select>
 
     <label v-if="showQuickJumper" class="qc-pagination__jumper">
-      <span>Go to</span>
+      <span>{{ t('pagination.jumpTo') }}</span>
       <input
         v-model="jumperText"
         type="text"

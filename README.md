@@ -4,7 +4,7 @@ Quick & Compact UI component library for Vue 3, written in TypeScript with CSS c
 
 ## Preview
 
-Interactive **43-component Release & Operations Dashboard** and **Component Gallery** included in the repo (`npm run dev`):
+Interactive **44-component Release & Operations Dashboard** and **Component Gallery** with live theme & 8-language i18n switching included in the repo (`npm run dev`):
 
 ### Dashboard Demo (Light Mode)
 
@@ -13,6 +13,10 @@ Interactive **43-component Release & Operations Dashboard** and **Component Gall
 ### Dashboard Demo (Dark Mode)
 
 ![QCUI Vue Dashboard — Dark Mode](./docs/assets/dashboard-dark.png)
+
+### Dashboard Demo (i18n — 简体中文)
+
+![QCUI Vue Dashboard — Simplified Chinese (i18n)](./docs/assets/dashboard-zh-cn.png)
 
 ### Component Gallery (Forms & Inputs)
 
@@ -55,6 +59,18 @@ import 'qcui-vue/style.css'
 </template>
 ```
 
+## Internationalization (i18n)
+
+`qcui-vue` ships with 8 built-in locale packs (`enUS`, `zhCN`, `zhTW`, `jaJP`, `koKR`, `esES`, `frFR`, `deDE`), runtime switching (`setLocale`), scoped `<QCConfigProvider>`, and custom partial overrides (`createLocale`). See [docs/i18n.md](./docs/i18n.md).
+
+```ts
+import { qcui, zhCN, setLocale } from 'qcui-vue'
+
+app.use(qcui, { locale: zhCN })
+// or switch at runtime:
+setLocale('ja-JP')
+```
+
 ## Theming & Dark Mode
 
 QCUI exposes semantic `--qc-*` CSS custom properties and supports switching between light and dark themes via `useTheme`:
@@ -75,6 +91,7 @@ Or toggle the `data-qc-theme="dark"` attribute on `<html>` (or `.qc-dark` on a c
 - **Data Display**: `QCBadge`, `QCTag`, `QCAvatar`, `QCProgress`, `QCSkeleton`, `QCEmpty`, `QCTable`, `QCTabs`, `QCTabPane`, `QCCollapse`, `QCCollapseItem`, `QCTree`
 - **Navigation**: `QCBreadcrumb`, `QCBreadcrumbItem`, `QCPagination`, `QCDropdown`, `QCSteps`, `QCMenu`
 - **Feedback & Overlays**: `QCAlert`, `QCSpinner`, `QCModal`, `QCDrawer`, `QCTooltip`, `QCPopover`, `QCToastContainer`, `toast` / `useToast`
+- **Configuration**: `QCConfigProvider`
 
 ## Scripts
 

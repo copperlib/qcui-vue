@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useLocale } from '../../locale'
 import QCTreeNode from './QCTreeNode.vue'
 import type { QCTreeKey, QCTreeNodeData } from './types'
 
@@ -27,8 +28,12 @@ const props = withDefaults(
     filterText: '',
     showLine: false,
     indent: 18,
-    emptyText: 'No matching nodes',
   },
+)
+
+const { t } = useLocale()
+const resolvedEmptyText = computed(() =>
+  props.emptyText !== undefined ? props.emptyText : t('tree.emptyText'),
 )
 
 const emit = defineEmits<{
@@ -235,7 +240,7 @@ function handleCheck(node: QCTreeNodeData, nextChecked: boolean) {
         </template>
       </QCTreeNode>
     </ul>
-    <div v-else class="qc-tree__empty">{{ emptyText }}</div>
+    <div v-else class="qc-tree__empty">{{ resolvedEmptyText }}</div>
   </div>
 </template>
 

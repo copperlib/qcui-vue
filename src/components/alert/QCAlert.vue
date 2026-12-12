@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useLocale } from '../../locale'
 import QCIcon, { type QCIconName } from '../icon/QCIcon.vue'
 
 defineOptions({ name: 'QCAlert' })
@@ -25,6 +26,7 @@ const emit = defineEmits<{
   (e: 'close'): void
 }>()
 
+const { t } = useLocale()
 const visible = ref(true)
 
 const iconName = computed<QCIconName>(() => {
@@ -66,7 +68,7 @@ function handleClose() {
       v-if="closable"
       type="button"
       class="qc-alert__close"
-      aria-label="Close alert"
+      :aria-label="t('alert.close')"
       @click="handleClose"
     >
       <QCIcon name="close" :size="14" />
